@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+/* Fontes embutidas no HTML (somente subconjunto latino: cobre o português). */
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2-variations");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2") format("woff2");
+}
+
+@theme {
+  --font-sans: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  --color-bg: #0b0f14;
+  --color-surface: #11161d;
+  --color-surface-2: #151c24;
+  --color-sunken: #0d1218;
+  --color-line: #1c232d;
+  --color-line-strong: #2a3440;
+  --color-ink: #e6edf3;
+  --color-ink-soft: #c9d3dd;
+  --color-ink-2: #a3afbc;
+  --color-ink-3: #8b98a5;
+  --color-accent: #10b981;
+  --color-accent-ink: #34d399;
+  --color-accent-muted: #0f2a20;
+  --color-accent-line: #1f4d3b;
+  --color-on-accent: #04140d;
+  --color-warn: #f5b971;
+  --color-warn-muted: #2a1f10;
+  --color-warn-line: #4a3618;
+  --color-info: #7db7f0;
+  --color-info-muted: #102236;
+}
+
+html { background: var(--color-bg); color-scheme: dark; }
+body { margin: 0; font-family: var(--font-sans); color: var(--color-ink); background: var(--color-bg); -webkit-font-smoothing: antialiased; }
+::selection { background: #10b98144; }
+:focus-visible { outline: 2px solid var(--color-accent-ink); outline-offset: 2px; border-radius: 6px; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+
+@keyframes fade-up { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.page-enter { animation: fade-up 220ms ease-out both; }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.bar-grow { transform-origin: left; animation: grow 600ms cubic-bezier(.2,.7,.2,1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+.prose-lesson { font-size: 16px; line-height: 1.7; color: var(--color-ink-soft); max-width: 72ch; }
+.prose-lesson strong { color: var(--color-ink); font-weight: 600; }
+.prose-lesson code, .inline-code { font-family: var(--font-mono); font-size: 0.86em; background: var(--color-sunken); border: 1px solid var(--color-line); border-radius: 4px; padding: 1px 5px; color: var(--color-accent-ink); }
