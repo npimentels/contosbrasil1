@@ -2,19 +2,8 @@ import { useMemo, useState, type ReactNode } from 'react'
 import type { WidgetName } from '../content/types'
 import { Md } from '../lib/md'
 import { Badge, Button, Icon } from './ui'
-
-function Frame({ title, children, note }: { title: string; children: ReactNode; note?: string }) {
-  return (
-    <section aria-label={title} className="not-prose flex flex-col gap-3 rounded-xl border border-accent-line/60 bg-sunken/60 p-4 sm:p-5">
-      <span className="flex items-center gap-2 text-[12px] font-medium uppercase tracking-[0.07em] text-accent-ink"><Icon name="lab" size={14} /> Interativo · {title}</span>
-      {children}
-      {note && <span className="text-[12px] text-ink-3">{note}</span>}
-    </section>
-  )
-}
-
-const pill = (active: boolean) =>
-  `min-h-9 rounded-lg border px-3 text-[13px] transition-colors ${active ? 'border-accent bg-accent-muted text-accent-ink' : 'border-line-strong text-ink-2 hover:bg-surface-2'}`
+import { Frame, pill } from './widget-frame'
+import { CpuDecoder, DebugLeds, LaserProcess, MotherboardMap, PpiCalculator, PsuCalculator, RamChannels, SmartReader } from './widgets-hw'
 
 // ---------------------------------------------------------------- bits
 function BitToggler() {
@@ -413,6 +402,14 @@ const MAP: Record<WidgetName, () => ReactNode> = {
   'computing-timeline': ComputingTimeline,
   'interface-explorer': InterfaceExplorer,
   'support-tiers': SupportTiers,
+  'cpu-decoder': CpuDecoder,
+  'ram-channels': RamChannels,
+  'smart-reader': SmartReader,
+  'motherboard-map': MotherboardMap,
+  'psu-calculator': PsuCalculator,
+  'ppi-calculator': PpiCalculator,
+  'laser-process': LaserProcess,
+  'debug-leds': DebugLeds,
 }
 
 export function Widget({ name }: { name: WidgetName }) {

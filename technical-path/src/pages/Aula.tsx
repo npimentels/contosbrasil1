@@ -63,7 +63,7 @@ export function AulaPage({ id, section }: { id: string; section?: string }) {
       <div className="flex flex-wrap items-center gap-2">
         <LessonStatusBadge s={lessonStatus(s, l)} />
         {l.competencies.map((c) => <Badge key={c} tone="muted">{c} · {competencyName(c)}</Badge>)}
-        {l.technologies?.map((tech) => <Badge key={tech.name} tone={tech.status === 'legado' ? 'warn' : 'neutral'}>{tech.status === 'legado' ? 'Legado: ' : ''}{tech.name}</Badge>)}
+        {l.technologies?.map((tech) => <span key={tech.name} className={`max-w-full rounded px-1.5 py-0.5 text-[11px] font-medium leading-snug ${tech.status === 'legado' ? 'bg-warn-muted text-warn' : 'bg-surface-2 text-ink-2'}`}>{tech.status === 'legado' ? 'Legado: ' : ''}{tech.name}</span>)}
         <span className="ml-auto"><FavButton on={fav} onClick={() => actions.toggleFavorite(`lesson:${id}`)} label="a aula" /></span>
       </div>
 

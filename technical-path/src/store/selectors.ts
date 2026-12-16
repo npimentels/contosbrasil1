@@ -77,11 +77,12 @@ export interface LabMeta {
 export const LABS: LabMeta[] = [
   { id: 'bases', title: 'Conversão de bases numéricas', track: 't01', level: 'basico', competencies: ['C01'], description: '12 conversões aleatórias entre decimal, binário e hexadecimal, sem calculadora. Aprovação com 80%.', requiresLesson: 't01-l02' },
   { id: 'ip-config', title: 'Configuração IP e sub-redes', track: 't04', level: 'intermediario', competencies: ['C15', 'C16'], description: 'Calcule redes, broadcast e faixas de hosts. Depois, corrija a configuração de 3 estações com problemas.', requiresLesson: 't01-l03' },
-  { id: 'pc-builder', title: 'Montagem virtual de PC', track: 't02', level: 'intermediario', competencies: ['C04', 'C05'], description: 'Monte dois computadores para necessidades reais, com verificação de soquete, memória, formato, vídeo, cooler e fonte.', requiresLesson: 't01-l06' },
+  { id: 'pc-builder', title: 'Montagem virtual de PC', track: 't02', level: 'intermediario', competencies: ['C04', 'C05'], description: 'Monte dois computadores para necessidades reais, com verificação de soquete, memória, formato, vídeo, cooler e fonte.', requiresLesson: 't02-l05' },
 ]
 
 export function labUnlocked(s: AppState, lab: LabMeta) {
-  return lessonPassed(s, lab.requiresLesson)
+  // Quem já foi aprovado no laboratório (ex.: antes de uma mudança de pré-requisito) mantém o acesso.
+  return lessonPassed(s, lab.requiresLesson) || !!s.labs[lab.id]?.passedAt
 }
 
 export const SIM_REQUIRES_LESSON = 't06-l01'
@@ -140,6 +141,8 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   { id: 'persistencia', title: 'Persistência', description: 'Ser aprovado em uma aula depois de cumprir um plano de recuperação.', test: (s) => s.attempts.some((a) => a.kind === 'lesson' && !a.passed) && Object.entries(s.lessons).some(([, l]) => l.passedAt && l.attempts >= 3) },
   { id: 'binario', title: 'Fluente em binário', description: 'Laboratório de bases numéricas com 100%.', test: (s) => (s.labs['bases']?.best ?? 0) === 100 },
   { id: 'trilha-01', title: 'Fundamentos sólidos', description: 'Aprovação na prova da Trilha 01.', test: (s) => !!s.exams['t01']?.passedAt },
+  { id: 'trilha-02', title: 'Mãos no hardware', description: 'Aprovação na prova da Trilha 02.', test: (s) => !!s.exams['t02']?.passedAt },
+  { id: 'dados-salvos', title: 'Dados em primeiro lugar', description: 'Resolver o chamado de disco falhando com nota de 80 ou mais.', test: (s) => !!s.sims['disco-falhando']?.solvedAt && (s.sims['disco-falhando']?.best ?? 0) >= 80 },
   { id: 'montador', title: 'Bancada virtual', description: 'Concluir as duas missões de montagem de PC.', test: (s) => !!s.labs['pc-builder']?.passedAt },
   { id: 'sub-redes', title: 'Endereçamento em dia', description: 'Aprovação no laboratório de configuração IP.', test: (s) => !!s.labs['ip-config']?.passedAt },
   { id: 'causa-raiz', title: 'Causa raiz', description: 'Resolver o primeiro chamado simulado.', test: (s) => Object.values(s.sims).some((x) => x.solvedAt) },

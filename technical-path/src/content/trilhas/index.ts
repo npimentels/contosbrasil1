@@ -1,11 +1,19 @@
 import type { Lesson, Track } from '../types'
-import { input, single } from '../helpers'
+import { input, multi, single } from '../helpers'
 import { t01l01 } from './t01/l01-historia'
 import { t01l02 } from './t01/l02-numeracao'
 import { t01l03 } from './t01/l03-unidades'
 import { t01l04 } from './t01/l04-arquitetura'
 import { t01l05 } from './t01/l05-bios-uefi'
 import { t01l06 } from './t01/l06-interfaces'
+import { t02l01 } from './t02/l01-processadores'
+import { t02l02 } from './t02/l02-memoria'
+import { t02l03 } from './t02/l03-armazenamento'
+import { t02l04 } from './t02/l04-placa-mae'
+import { t02l05 } from './t02/l05-fontes'
+import { t02l06 } from './t02/l06-video'
+import { t02l07 } from './t02/l07-impressoras'
+import { t02l08 } from './t02/l08-montagem'
 import { t06l01 } from './t06/l01-service-desk'
 import { t06l02 } from './t06/l02-tipos-de-chamado'
 import { t06l03 } from './t06/l03-prioridade-sla'
@@ -46,12 +54,26 @@ export const TRACKS: Track[] = [
   {
     id: 't02', number: '02', title: 'Hardware e Arquitetura de Computadores', short: 'Hardware',
     description: 'Processadores Intel e AMD, memórias SDRAM a DDR5, armazenamento, placas-mãe, fontes, GPUs, impressoras, montagem e manutenção.',
-    prerequisites: ['t01'], lessons: [], planned: true, plannedPhase: PLANNED,
+    prerequisites: ['t01'],
     modules: [
       { n: 1, title: 'Processadores: evolução, x86/x64/ARM, núcleos, cache, TDP' }, { n: 2, title: 'Memória: SRAM/DRAM, SDRAM → DDR5, canais' },
       { n: 3, title: 'Armazenamento: HDD, SATA, NVMe, SMART' }, { n: 4, title: 'Placa-mãe, chipset e VRM' }, { n: 5, title: 'Fontes ATX e energia' },
       { n: 6, title: 'GPU, monitores e imagem' }, { n: 7, title: 'Impressoras' }, { n: 8, title: 'Montagem, upgrade e manutenção' },
     ],
+    lessons: [t02l01, t02l02, t02l03, t02l04, t02l05, t02l06, t02l07, t02l08],
+    exam: {
+      drawCount: 20,
+      passPct: 75,
+      requiredLabs: ['pc-builder'],
+      extraBank: [
+        single({ id: 'ex02-1', prompt: 'Um usuário comprou um Core i5-14400F e uma placa B760 para substituir um PC antigo e ligou o monitor na saída HDMI da placa-mãe. Não há imagem. O que explica?', competency: 'C04', explanation: 'O sufixo F indica processador sem gráfico integrado: as saídas de vídeo da placa-mãe não funcionam sem uma placa de vídeo dedicada.', ref: 'comoFunciona' }, ['A placa B760 não aceita processadores de 14ª geração', 'Processador F não tem vídeo integrado; é preciso placa de vídeo', 'Falta ativar o XMP', 'O HDMI da placa-mãe exige driver'], 1),
+        single({ id: 'ex02-2', prompt: 'Estação com 2 módulos de 8 GB nos slots A1 e A2 tem desempenho de vídeo integrado abaixo do esperado. Qual ajuste corrige?', competency: 'C04', explanation: 'Os dois módulos estão no mesmo canal (single channel). Colocá-los em canais diferentes, nos slots indicados pelo manual (frequentemente A2 e B2), ativa o dual channel.', ref: 'comoFunciona' }, ['Ativar o modo de economia de energia', 'Mover os módulos para canais diferentes, conforme o manual (ex.: A2 e B2)', 'Trocar por um módulo único de 16 GB', 'Atualizar o driver de rede'], 1),
+        single({ id: 'ex02-3', prompt: 'SMART de um HD: Reallocated 0, Pending 0, Uncorrectable 0, UDMA CRC Error Count subindo rápido. Ação mais adequada:', competency: 'C06', explanation: 'Mídia íntegra, mas erros de comunicação: trocar cabo SATA ou porta e acompanhar o contador.', ref: 'diagnostico' }, ['Substituir o disco imediatamente', 'Trocar o cabo SATA ou a porta e acompanhar o contador', 'Executar chkdsk /r várias vezes', 'Formatar o disco'], 1),
+        single({ id: 'ex02-4', prompt: 'Um HD apresenta setores pendentes e realocados crescendo, e o usuário tem dados sem cópia. Qual a primeira ação?', competency: 'C06', explanation: 'Disco degradando: copiar os dados primeiro. Varreduras longas como chkdsk /r estressam a mídia e podem agravar a perda.', ref: 'diagnostico', critical: true }, ['chkdsk /r imediatamente', 'Backup dos dados antes de qualquer reparo, depois substituição', 'Desfragmentar', 'Reinstalar o Windows por cima'], 1),
+        multi({ id: 'ex02-5', prompt: 'Upgrade: placa de vídeo de 220 W (fabricante recomenda fonte de 650 W) num PC com fonte de 450 W. Quais providências são corretas? (marque todas)', competency: 'C05', explanation: 'Dimensione a fonte pela recomendação do fabricante e pelo consumo estimado; use os conectores PCIe da fonte. Adaptador Molex para alimentar GPU é improvisação perigosa.', ref: 'comoFunciona' }, ['Trocar por uma fonte de qualidade de pelo menos 650 W', 'Ligar todos os conectores de energia PCIe exigidos pela placa', 'Usar adaptador Molex → PCIe para completar a energia', 'Conferir se a placa cabe no gabinete'], [0, 1, 3]),
+        single({ id: 'ex02-6', prompt: 'Uma impressora laser do setor imprime com toner que borra ao toque e, às vezes, enruga o papel. Componente mais provável e cuidado:', competency: 'C07', explanation: 'Fusor com defeito ou no fim da vida útil. Ele trabalha muito quente: desligue e espere esfriar antes de manusear; substituição via kit de manutenção.', ref: 'comoFunciona' }, ['Cilindro; pode tocar com a mão', 'Fusor; aguardar esfriar antes de manusear', 'Cartucho de toner; agitar o cartucho', 'Driver; reinstalar'], 1),
+      ],
+    },
   },
   {
     id: 't03', number: '03', title: 'Sistemas Operacionais', short: 'Sistemas Operacionais',

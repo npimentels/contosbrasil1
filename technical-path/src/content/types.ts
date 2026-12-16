@@ -25,6 +25,14 @@ export type WidgetName =
   | 'computing-timeline'
   | 'interface-explorer'
   | 'support-tiers'
+  | 'cpu-decoder'
+  | 'ram-channels'
+  | 'smart-reader'
+  | 'motherboard-map'
+  | 'psu-calculator'
+  | 'ppi-calculator'
+  | 'laser-process'
+  | 'debug-leds'
 
 export const SECTION_KEYS = [
   'oQueE',

@@ -5,6 +5,7 @@ import { addXp, currentLevel, totalXp, type ProgressSnapshot } from './progressi
 import { formatIp, isApipa, maskToPrefix, parseIp, subnetInfo, validateHostConfig } from './ipv4'
 import { checkBuild, MISSIONS, missionResult, recommendedPsu } from './pcBuilder'
 import { emptyRun, scoreRun, availableActions, type Scenario } from './ticketSim'
+import { aspectRatio, memBandwidth, parseCpuName, ppi, ramLayout } from './hardware'
 import type { Question } from '../content/types'
 
 const q = (id: string, critical = false): Question => ({
@@ -158,5 +159,46 @@ describe('simulação — ordem de segurança', () => {
     } as unknown as Scenario
     expect(unsafeActions(s, { done: ['unlock', 'id'], conclusion: null, record: null, hintShown: false })).toHaveLength(1)
     expect(unsafeActions(s, { done: ['id', 'unlock'], conclusion: null, record: null, hintShown: false })).toHaveLength(0)
+  })
+})
+
+describe('hardware (Trilha 02)', () => {
+  it('decodifica nomes Intel', () => {
+    const a = parseCpuName('Intel Core i5-12400F')
+    expect(a).toMatchObject({ ok: true, vendor: 'Intel', tier: 'i5', generation: '12ª geração', sku: '400', suffix: 'F', igpu: 'não', segment: 'desktop' })
+    expect(parseCpuName('i7-1165G7')).toMatchObject({ generation: '11ª geração', suffix: 'G7', segment: 'notebook', igpu: 'sim' })
+    expect(parseCpuName('i5-8400')).toMatchObject({ generation: '8ª geração', igpu: 'sim' })
+    expect(parseCpuName('Core i5-1235U')).toMatchObject({ generation: '12ª geração', segment: 'notebook' })
+    expect(parseCpuName('Core Ultra 7 155H')).toMatchObject({ family: 'Core Ultra', generation: 'Série 1', segment: 'notebook' })
+    expect(parseCpuName('Core Ultra 5 245KF')).toMatchObject({ igpu: 'não', segment: 'desktop' })
+  })
+  it('decodifica nomes AMD', () => {
+    expect(parseCpuName('AMD Ryzen 5 5600')).toMatchObject({ ok: true, igpu: 'não', generation: 'Série 5000' })
+    expect(parseCpuName('Ryzen 5 5600G')).toMatchObject({ igpu: 'sim' })
+    expect(parseCpuName('Ryzen 5 7600')).toMatchObject({ igpu: 'sim' })
+    expect(parseCpuName('Ryzen 5 7500F')).toMatchObject({ igpu: 'não' })
+    expect(parseCpuName('Ryzen 7 7800X3D')).toMatchObject({ suffix: 'X3D' })
+    expect(parseCpuName('Ryzen 7 7840U')).toMatchObject({ segment: 'notebook', igpu: 'verificar' })
+  })
+  it('rejeita formatos desconhecidos', () => {
+    expect(parseCpuName('Pentium 4').ok).toBe(false)
+    expect(parseCpuName('').ok).toBe(false)
+  })
+  it('interpreta canais de memória', () => {
+    expect(ramLayout([]).mode).toBe('sem memória')
+    expect(ramLayout(['A1', 'A2'])).toMatchObject({ mode: 'single channel', channels: 1 })
+    expect(ramLayout(['A2', 'B2'])).toMatchObject({ mode: 'dual channel', recommended: true })
+    expect(ramLayout(['A1', 'B1'])).toMatchObject({ mode: 'dual channel', recommended: false })
+    expect(ramLayout(['A1', 'A2', 'B2']).mode).toBe('dual channel parcial (flex)')
+    expect(memBandwidth(3200, 1)).toBeCloseTo(25.6)
+    expect(memBandwidth(5600, 2)).toBeCloseTo(89.6)
+  })
+  it('calcula PPI e proporção', () => {
+    expect(Math.round(ppi(1920, 1080, 24))).toBe(92)
+    expect(Math.round(ppi(2560, 1440, 27))).toBe(109)
+    expect(Math.round(ppi(3840, 2160, 27))).toBe(163)
+    expect(aspectRatio(1920, 1080)).toBe('16:9')
+    expect(aspectRatio(1920, 1200)).toBe('8:5')
+    expect(Number.isNaN(ppi(0, 1080, 24))).toBe(true)
   })
 })

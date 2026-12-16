@@ -1,5 +1,5 @@
 import type { Block, Source } from './types'
-import { code, p, table, ul, warn } from './helpers'
+import { SRC, code, p, table, ul, warn } from './helpers'
 
 export interface LibraryEntry {
   id: string
@@ -142,6 +142,70 @@ export const LIBRARY: LibraryEntry[] = [
     body: [ul('**Sintoma:** sites externos abrem; intranet e sistemas internos, não.', '**Teste:** ping por IP funciona e nslookup do nome falha → resolução de nomes.', '**Causa comum:** DNS público configurado manualmente, VPN desconectada (zonas internas só pela VPN) ou arquivo hosts alterado.', '**Correção:** DNS automático (DHCP) ou o DNS corporativo; ipconfig /flushdns; validar.')],
     related: { scenarios: ['dns-intranet'] },
     sources: [RFC(1034, 'Domain Names — Concepts and Facilities')],
+  },
+  {
+    id: 'cmd-physicaldisk', kind: 'comando', title: 'Get-PhysicalDisk / Get-StorageReliabilityCounter', summary: 'Saúde e contadores de confiabilidade dos discos (PowerShell).',
+    body: [
+      code('Get-PhysicalDisk | Select-Object FriendlyName, MediaType, BusType, HealthStatus, OperationalStatus\nGet-PhysicalDisk | Get-StorageReliabilityCounter | Select-Object DeviceId, Temperature, Wear, ReadErrorsTotal, PowerOnHours', 'O segundo comando exige PowerShell como administrador'),
+      p('**HealthStatus** diferente de *Healthy* (por exemplo, *Warning*) pede investigação imediata e backup. Os contadores disponíveis variam por disco e driver: campos vazios não significam disco saudável.'),
+    ],
+    related: { lessons: ['t02-l03'], scenarios: ['disco-falhando'] },
+    sources: [SRC.msPhysicalDisk, SRC.msStorageRel],
+  },
+  {
+    id: 'cmd-chkdsk', kind: 'comando', title: 'chkdsk', summary: 'Verifica e repara o sistema de arquivos (Windows).',
+    body: [
+      table(['Uso', 'Para quê'], [
+        ['chkdsk C: /scan', 'Verificação online (NTFS), sem desmontar o volume'],
+        ['chkdsk C: /f', 'Corrige erros do sistema de arquivos; no volume do sistema, agenda para o próximo reinício'],
+        ['chkdsk C: /r', 'Inclui /f e procura setores defeituosos, recuperando o que for legível. Pode levar horas'],
+      ]),
+      warn('Disco com sinais de falha física', 'Com setores realocados e pendentes crescendo, faça o backup antes de qualquer varredura longa como /r: ela força a leitura do disco inteiro e pode agravar a perda de dados.'),
+    ],
+    related: { lessons: ['t02-l03'], scenarios: ['disco-falhando'] },
+    sources: [SRC.msChkdsk],
+  },
+  {
+    id: 'cmd-batteryreport', kind: 'comando', title: 'powercfg /batteryreport', summary: 'Relatório HTML da bateria do notebook: capacidade, ciclos e histórico.',
+    body: [
+      code('powercfg /batteryreport /output "C:\\Temp\\bateria.html"'),
+      p('Compare **DESIGN CAPACITY** (capacidade de fábrica) com **FULL CHARGE CAPACITY** (capacidade atual). A razão entre elas estima a saúde da bateria.'),
+      warn('Bateria estufada', 'Se a bateria estiver estufada, interrompa o uso e a recarga e encaminhe para substituição. Não perfure nem pressione.'),
+    ],
+    related: { lessons: ['t02-l08'] },
+    sources: [SRC.msPowercfg],
+  },
+  {
+    id: 'cmd-printjob', kind: 'comando', title: 'Get-PrintJob / Remove-PrintJob', summary: 'Lista e remove trabalhos de uma fila de impressão (módulo PrintManagement).',
+    body: [
+      code('Get-Printer | Select-Object Name, DriverName, PortName, PrinterStatus\nGet-PrintJob -PrinterName "RH-Laser-01"\nGet-PrintJob -PrinterName "RH-Laser-01" | Where-Object Id -eq 7 | Remove-PrintJob', 'Nome de impressora fictício'),
+      p('Se o trabalho não sair da fila, reinicie o spooler (veja *Restart-Service Spooler*).'),
+    ],
+    related: { lessons: ['t02-l07'], scenarios: ['impressora'] },
+    sources: [SRC.msPrintMgmt],
+  },
+  {
+    id: 'sol-sem-video', kind: 'solucao', title: 'Liga, ventoinhas giram, mas sem imagem', summary: 'Sintoma → causa → correção.',
+    body: [ul(
+      '**Sintoma:** ventoinhas e LEDs funcionam; monitor mostra “sem sinal”.',
+      '**Primeiro:** monitor ligado, entrada correta, cabo na saída certa (placa de vídeo dedicada, se houver). Teste o monitor em outro equipamento.',
+      '**LEDs de diagnóstico:** CPU, DRAM, VGA ou BOOT aceso indica onde o POST parou. Consulte o manual da placa.',
+      '**Causas comuns:** memória mal encaixada após upgrade, processador sem vídeo integrado (sufixo F) sem placa de vídeo, placa de vídeo sem alimentação.',
+      '**Segurança:** qualquer manuseio interno com o PC fora da tomada e com proteção ESD.',
+    )],
+    related: { lessons: ['t02-l02', 't02-l08'], scenarios: ['pc-sem-video-memoria'] },
+    sources: [SRC.comptiaAplus],
+  },
+  {
+    id: 'sol-disco', kind: 'solucao', title: 'Disco com sinais de falha', summary: 'Sintoma → causa → correção.',
+    body: [ul(
+      '**Sintomas:** travamentos ao ler arquivos, erros de leitura, ruídos (HD), evento 7 (origem disk) no log do Sistema.',
+      '**Confirmar:** Get-PhysicalDisk (HealthStatus) e SMART: atributos 5, 197 e 198 crescendo indicam mídia degradando; só o 199 crescendo aponta para cabo ou porta.',
+      '**Ordem certa:** backup dos dados sem cópia → substituição do disco → reinstalação ou imagem → validação com o usuário.',
+      '**Descarte:** sanitize o disco antigo conforme o procedimento da empresa antes de descartar.',
+    )],
+    related: { lessons: ['t02-l03'], scenarios: ['disco-falhando'] },
+    sources: [SRC.msPhysicalDisk, SRC.msChkdsk],
   },
 ]
 

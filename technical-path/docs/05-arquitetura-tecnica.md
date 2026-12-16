@@ -30,8 +30,8 @@ technical-path/
    ├─ content/                   # DADOS pedagógicos (nada de conteúdo dentro de telas)
    │  ├─ types.ts · helpers.ts   # esquema de aula (12 seções), questão, trilha; fontes oficiais
    │  ├─ competencias.ts         # matriz C01–C42
-   │  ├─ trilhas/                # T01 (6 aulas) e T06 (3 aulas) + 8 trilhas planejadas
-   │  ├─ simulacoes.ts           # 4 chamados simulados (dados fictícios contoso.lab)
+   │  ├─ trilhas/                # T01 (6 aulas), T02 (8 aulas) e T06 (3 aulas) + 7 trilhas planejadas
+   │  ├─ simulacoes.ts           # 6 chamados simulados (dados fictícios contoso.lab)
    │  ├─ biblioteca.ts           # comandos, protocolos, procedimentos e soluções
    │  └─ content.test.ts         # validação automática do conteúdo
    ├─ engines/                   # regras puras, sem interface, todas testadas
@@ -41,10 +41,11 @@ technical-path/
    │  ├─ ipv4.ts                 # sub-redes e validação de configuração de host
    │  ├─ pcBuilder.ts            # catálogo, compatibilidade, dimensionamento de fonte, missões
    │  ├─ ticketSim.ts            # motor dos chamados e rubrica
+   │  ├─ hardware.ts             # nomes de CPU, canais de memória, PPI, eficiência de fonte
    │  └─ engines.test.ts
    ├─ store/                     # estado persistido, ações e seletores (desbloqueios, recomendações)
    ├─ lib/                       # roteador por hash, markdown mínimo, busca
-   ├─ components/                # design system, layout + Ctrl K, blocos de aula, 9 widgets, quiz
+   ├─ components/                # design system, layout + Ctrl K, blocos de aula, 17 widgets (widgets.tsx + widgets-hw.tsx), quiz
    └─ pages/                     # dashboard, trilhas, aula, avaliação, prova, certificado,
                                  # labs, simulações, avaliações, conquistas, biblioteca, revisão, perfil
 ```
