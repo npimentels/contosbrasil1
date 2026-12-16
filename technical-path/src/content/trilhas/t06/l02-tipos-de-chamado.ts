@@ -1,5 +1,5 @@
 import type { Lesson } from '../../types'
-import { SRC, cases, dont, info, multi, p, single, table, tip, tree, ul, widget } from '../../helpers'
+import { figure, SRC, cases, dont, info, multi, p, single, table, tip, tree, ul, widget } from '../../helpers'
 
 export const t06l02: Lesson = {
   id: 't06-l02',
@@ -36,6 +36,7 @@ export const t06l02: Lesson = {
       info('Por que a classificação importa', 'Se um pedido de instalação de software for registrado como incidente, os indicadores de falha sobem artificialmente e o SLA aplicado fica errado. Classificar bem é parte do trabalho, não burocracia.'),
     ],
     comoFunciona: [
+      figure('ciclo-chamado'),
       p('A relação entre eles forma um ciclo: vários **incidentes** parecidos levam a abrir um **problema**. A análise do problema encontra a causa e propõe uma **mudança**. A mudança implementada elimina a causa e os incidentes param. Enquanto isso, o **erro conhecido** e a **solução de contorno** ficam documentados para o N1 aplicar.'),
       p('**Tipos de mudança no ITIL 4:**'),
       ul(

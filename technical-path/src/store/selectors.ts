@@ -142,6 +142,8 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   { id: 'binario', title: 'Fluente em binário', description: 'Laboratório de bases numéricas com 100%.', test: (s) => (s.labs['bases']?.best ?? 0) === 100 },
   { id: 'trilha-01', title: 'Fundamentos sólidos', description: 'Aprovação na prova da Trilha 01.', test: (s) => !!s.exams['t01']?.passedAt },
   { id: 'trilha-02', title: 'Mãos no hardware', description: 'Aprovação na prova da Trilha 02.', test: (s) => !!s.exams['t02']?.passedAt },
+  { id: 'trilha-03', title: 'Sistema sob controle', description: 'Aprovação na prova da Trilha 03.', test: (s) => !!s.exams['t03']?.passedAt },
+  { id: 'escada-recuperacao', title: 'Degrau por degrau', description: 'Resolver o chamado de loop após atualização com nota de 80 ou mais.', test: (s) => !!s.sims['loop-pos-atualizacao']?.solvedAt && (s.sims['loop-pos-atualizacao']?.best ?? 0) >= 80 },
   { id: 'dados-salvos', title: 'Dados em primeiro lugar', description: 'Resolver o chamado de disco falhando com nota de 80 ou mais.', test: (s) => !!s.sims['disco-falhando']?.solvedAt && (s.sims['disco-falhando']?.best ?? 0) >= 80 },
   { id: 'montador', title: 'Bancada virtual', description: 'Concluir as duas missões de montagem de PC.', test: (s) => !!s.labs['pc-builder']?.passedAt },
   { id: 'sub-redes', title: 'Endereçamento em dia', description: 'Aprovação no laboratório de configuração IP.', test: (s) => !!s.labs['ip-config']?.passedAt },

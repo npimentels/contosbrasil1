@@ -1,5 +1,5 @@
 import type { Lesson } from '../../types'
-import { SRC, cases, code, dont, legacy, multi, p, single, table, tip, tree, ul, widget } from '../../helpers'
+import { figure, SRC, cases, code, dont, legacy, multi, p, single, table, tip, tree, ul, widget } from '../../helpers'
 
 export const t01l06: Lesson = {
   id: 't01-l06',
@@ -29,6 +29,7 @@ export const t01l06: Lesson = {
       ),
     ],
     comoFunciona: [
+      figure('conectores-externos'),
       p('Explore as interfaces mais comuns e suas características:'),
       widget('interface-explorer'),
       table(

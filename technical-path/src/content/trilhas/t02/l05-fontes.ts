@@ -1,5 +1,5 @@
 import type { Lesson } from '../../types'
-import { SRC, cases, dont, info, legacy, multi, p, single, steps, table, tip, tree, ul, warn, widget } from '../../helpers'
+import { figure, SRC, cases, dont, info, legacy, multi, p, single, steps, table, tip, tree, ul, warn, widget } from '../../helpers'
 
 export const t02l05: Lesson = {
   id: 't02-l05',
@@ -39,6 +39,7 @@ export const t02l05: Lesson = {
       ),
     ],
     comoFunciona: [
+      figure('conectores-fonte'),
       p('**Conectores principais:**'),
       table(
         ['Conector', 'Destino', 'Observação'],

@@ -1,5 +1,5 @@
 import type { Lesson } from '../../types'
-import { SRC, cases, code, dont, info, legacy, multi, order, p, single, table, tip, tree, ul, warn, widget } from '../../helpers'
+import { figure, SRC, cases, code, dont, info, legacy, multi, order, p, single, table, tip, tree, ul, warn, widget } from '../../helpers'
 
 export const t02l03: Lesson = {
   id: 't02-l03',
@@ -31,6 +31,7 @@ export const t02l03: Lesson = {
         'Ordens de grandeza para comparação; o valor real depende do modelo.',
       ),
       legacy('IDE/PATA e mSATA', 'Cabos IDE (flat, 40/80 vias) e SSDs mSATA aparecem em equipamentos antigos. Não são usados em máquinas novas.'),
+      figure('hdd-por-dentro'),
     ],
     paraQueServe: [
       ul(
@@ -40,6 +41,7 @@ export const t02l03: Lesson = {
       ),
     ],
     comoFunciona: [
+      figure('formatos-ssd'),
       p('**M.2 é formato, não protocolo.** Um slot M.2 pode aceitar SSD **NVMe** (PCIe), SSD **SATA** ou ambos, conforme a placa. O tamanho vem no nome: **2280** = 22 mm de largura × 80 mm de comprimento (também existem 2230, 2242, 2260). O chanfro (**key**) ajuda a identificar: SSDs NVMe x4 usam **key M**; muitos SSDs M.2 SATA têm **key B+M**.'),
       p('**PCI Express** dobra a taxa por pista a cada geração. Um SSD NVMe usa até 4 pistas (x4): cerca de 3,9 GB/s teóricos no PCIe 3.0, 7,9 GB/s no 4.0 e 15,8 GB/s no 5.0. Um SSD PCIe 4.0 instalado em slot 3.0 funciona, mas limitado ao 3.0.'),
       p('**Desgaste do SSD.** Cada célula NAND suporta um número limitado de gravações. Células que guardam mais bits (SLC 1, MLC 2, TLC 3, QLC 4 bits) são mais baratas e menos duráveis. O fabricante informa a resistência em **TBW** (terabytes gravados). O controlador distribui as gravações (*wear leveling*) e o comando **TRIM** informa quais blocos foram apagados. O Windows executa o TRIM em **Otimizar unidades**.'),

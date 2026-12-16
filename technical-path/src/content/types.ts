@@ -12,6 +12,7 @@ export type Block =
   | { t: 'table'; head: string[]; rows: string[][]; caption?: string }
   | { t: 'steps'; title?: string; items: { title: string; text: string }[] }
   | { t: 'widget'; name: WidgetName }
+  | { t: 'figure'; name: FigureName; caption?: string }
   | { t: 'cases'; items: { title: string; text: string }[] }
   | { t: 'tree'; title: string; nodes: { if: string; then: string }[] }
 
@@ -33,6 +34,20 @@ export type WidgetName =
   | 'ppi-calculator'
   | 'laser-process'
   | 'debug-leds'
+  | 'chmod-calc'
+  | 'shell-translator'
+  | 'event-filter'
+
+export type FigureName =
+  | 'geracoes-computador' | 'texto-em-bits' | 'rotulo-vs-windows' | 'fluxo-dados' | 'hierarquia-memoria' | 'tela-firmware' | 'conectores-externos'
+  | 'cpu-anatomia' | 'cpu-die' | 'modulos-memoria' | 'hdd-por-dentro' | 'formatos-ssd' | 'formatos-placa' | 'painel-frontal'
+  | 'conectores-fonte' | 'saidas-video-pc' | 'resolucoes' | 'caminho-papel-laser' | 'pulseira-esd' | 'pasta-termica' | 'bateria-estufada'
+  | 'niveis-suporte' | 'ciclo-chamado' | 'relogio-sla'
+  | T03FigureName
+
+export type T03FigureName =
+  | 'camadas-so' | 'linha-windows' | 'particoes-gpt' | 'gerenciamento-computador' | 'arvore-registro' | 'inicializacao-windows'
+  | 'uac-prompts' | 'permissoes-efetivas' | 'winre-menu' | 'pipeline-powershell' | 'arvore-linux' | 'permissoes-linux'
 
 export const SECTION_KEYS = [
   'oQueE',

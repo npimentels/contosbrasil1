@@ -1,5 +1,5 @@
 import type { Lesson } from '../../types'
-import { SRC, cases, code, dont, info, input, multi, p, single, table, tip, tree, ul, warn, widget } from '../../helpers'
+import { figure, SRC, cases, code, dont, info, input, multi, p, single, table, tip, tree, ul, warn, widget } from '../../helpers'
 
 export const t02l02: Lesson = {
   id: 't02-l02',
@@ -29,6 +29,7 @@ export const t02l02: Lesson = {
         ],
       ),
       p('Os módulos de desktop são **DIMM**; os de notebook, **SO-DIMM** (menores). Muitos notebooks finos usam **LPDDR** soldada na placa, que **não pode ser ampliada**.'),
+      figure('modulos-memoria'),
     ],
     paraQueServe: [
       ul(

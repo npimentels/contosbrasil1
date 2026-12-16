@@ -1,5 +1,5 @@
 import type { Lesson } from '../../types'
-import { SRC, cases, dont, info, multi, order, p, single, steps, table, tip, tree, ul, warn, widget } from '../../helpers'
+import { figure, SRC, cases, dont, info, multi, order, p, single, steps, table, tip, tree, ul, warn, widget } from '../../helpers'
 
 export const t06l01: Lesson = {
   id: 't06-l01',
@@ -34,6 +34,7 @@ export const t06l01: Lesson = {
       ),
     ],
     comoFunciona: [
+      figure('niveis-suporte'),
       p('As centrais se organizam em **níveis** de suporte. Os nomes N0–N3 são convenção de mercado, e as fronteiras variam por empresa. Clique em cada nível:'),
       widget('support-tiers'),
       steps(

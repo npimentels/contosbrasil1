@@ -1,5 +1,5 @@
 import type { Lesson } from '../../types'
-import { SRC, cases, dont, info, legacy, multi, order, p, single, table, tip, tree, ul, warn, widget } from '../../helpers'
+import { figure, SRC, cases, dont, info, legacy, multi, order, p, single, table, tip, tree, ul, warn, widget } from '../../helpers'
 
 export const t01l01: Lesson = {
   id: 't01-l01',
@@ -39,6 +39,7 @@ export const t01l01: Lesson = {
       ),
     ],
     comoFunciona: [
+      figure('geracoes-computador', 'Toque nos números para ver cada geração.'),
       p('Todo computador digital precisa de um elemento que funcione como **chave elétrica**: conduzindo (1) ou não conduzindo (0). O que mudou ao longo das gerações foi o componente que faz esse papel e, com ele, tamanho, consumo, velocidade e confiabilidade.'),
       widget('computing-timeline'),
       ul(

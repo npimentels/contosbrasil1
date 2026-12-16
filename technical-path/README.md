@@ -6,18 +6,20 @@ Academia pessoal e interativa para formação em Suporte Técnico, Help Desk e S
 
 Abra **[`release/technical-path.html`](release/technical-path.html)** no Chrome, Edge ou Firefox. É um arquivo único, funciona offline e não precisa de instalação. O progresso fica salvo no próprio navegador; faça backup em **Perfil → Exportar progresso**.
 
-## O que já está disponível (versão 1.1)
+## O que já está disponível (versão 1.2)
 
 | Área | Conteúdo |
 |---|---|
 | **Trilha 01 · Fundamentos** | 6 aulas completas (história, numeração, unidades, arquitetura, BIOS/UEFI, interfaces), cada uma com as 12 seções, widget interativo, exercícios, avaliação sorteada, fontes oficiais e data de revisão. Prova de 20 questões e certificado interno |
 | **Trilha 02 · Hardware** | 8 aulas completas (processadores, memória, armazenamento e SMART, placa-mãe, fontes, vídeo e monitores, impressoras, montagem e manutenção), 8 widgets interativos (decodificador de CPU, canais de memória, leitor SMART, mapa da placa-mãe, calculadora de fonte, PPI, processo laser, LEDs de diagnóstico). Prova de 20 questões com o laboratório de montagem como requisito |
+| **Trilha 03 · Sistemas Operacionais** | 9 aulas completas (conceitos de SO, versões e ciclo de vida do Windows, instalação e drivers, ferramentas administrativas, Registro/serviços/inicialização, contas/UAC/permissões, recuperação, CMD e PowerShell, Linux essencial), 3 laboratórios embutidos (filtro do Visualizador de Eventos, tradutor CMD × PowerShell × Linux, calculadora chmod). Prova de 20 questões |
+| **Ilustrações** | 36 figuras vetoriais desenhadas para a plataforma (não são fotos): processador por cima e por baixo, memórias, HD por dentro, formatos de SSD e placa-mãe, conectores, caminho do papel na laser, partições GPT, Registro, UAC, WinRE, pipeline do PowerShell, árvore Linux e outras. Cada uma tem vistas alternáveis, pontos numerados clicáveis e, quando faz sentido, animação com botão de pausa |
 | **Trilha 06 · Service Desk e ITSM** | Módulos 1–3: níveis de suporte, tipos de chamado (ITIL 4), impacto × urgência e SLA |
 | **Laboratórios** | Bases numéricas · Configuração IP e sub-redes · Montagem virtual de PC (2 missões, liberado pela aula de fontes da Trilha 02) |
-| **Simulações** | 6 chamados (sem internet, impressora, conta bloqueada, DNS da intranet, PC sem vídeo após upgrade de memória, disco falhando) com rubrica de 6 critérios e registro do chamado |
-| **Progressão** | XP idempotente, 8 níveis por critério, domínio por competência com decaimento, 13 conquistas, plano de recuperação, recomendações |
+| **Simulações** | 8 chamados (sem internet, impressora, conta bloqueada, DNS da intranet, PC sem vídeo após upgrade de memória, disco falhando, loop de reinício após atualização com BitLocker, logon lento) com rubrica de 6 critérios e registro do chamado |
+| **Progressão** | XP idempotente, 8 níveis por critério, domínio por competência com decaimento, 15 conquistas, plano de recuperação, recomendações |
 | **Estudo** | Busca global (Ctrl K), biblioteca técnica, glossário, favoritos, anotações, flashcards com repetição espaçada (FSRS), questões aleatórias |
-| **Planejado** | Trilhas 03–05 e 07–10 e módulos 4–8 da Trilha 06, já com programa definido e exibidos como “em produção” |
+| **Planejado** | Trilhas 04, 05 e 07–10 e módulos 4–8 da Trilha 06, já com programa definido e exibidos como “em produção” |
 
 ## Documentos
 
@@ -35,7 +37,7 @@ Abra **[`release/technical-path.html`](release/technical-path.html)** no Chrome,
 |---|---|---|
 | 1 · Pesquisa e arquitetura | Pesquisa, matriz, pedagogia, design | Concluída |
 | 2–8 · Plataforma | Interface, progressão, T01 + T06 (1–3), labs, simulações, avaliações, gamificação, persistência com backup | **Concluída (v1)** |
-| 9 · Expansão | Trilha 02 concluída; Trilhas 03–05 e 07–10, mais simulações (meta: 10 básicas para o nível 5), terminal Windows simulado, AD simulado | Próxima |
+| 9 · Expansão | Trilhas 02 e 03 concluídas, aulas ilustradas; Trilhas 04, 05 e 07–10, mais simulações (meta: 10 básicas para o nível 5), terminal Windows simulado, AD simulado | Próxima |
 
 ## Princípios inegociáveis
 

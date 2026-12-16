@@ -1,5 +1,5 @@
 import type { Lesson } from '../../types'
-import { SRC, cases, code, dont, info, multi, order, p, single, steps, table, tip, tree, ul, warn, widget } from '../../helpers'
+import { figure, SRC, cases, code, dont, info, multi, order, p, single, steps, table, tip, tree, ul, warn, widget } from '../../helpers'
 
 export const t02l08: Lesson = {
   id: 't02-l08',
@@ -21,6 +21,7 @@ export const t02l08: Lesson = {
       p('**Montagem** é instalar os componentes de forma compatível e segura. **Upgrade** é trocar ou adicionar peças (SSD, RAM, placa de vídeo). **Manutenção preventiva** é a rotina que evita falhas: limpeza, verificação de temperatura e saúde do disco, inspeção de baterias e atualização de firmware conforme a política da empresa.'),
       p('Tudo isso começa por duas regras: **equipamento fora da tomada** e **proteção contra descarga eletrostática (ESD)**.'),
       warn('ESD', 'Uma descarga que você nem sente pode danificar componentes. Use pulseira antiestática presa ao chassi (parte metálica sem pintura) e trabalhe sobre manta antiestática. Segure placas e módulos pelas bordas, sem tocar contatos e chips.'),
+      figure('pulseira-esd'),
     ],
     paraQueServe: [
       ul(
@@ -79,6 +80,7 @@ export const t02l08: Lesson = {
       ),
       p('**Limpeza preventiva** com ar comprimido: equipamento desligado e fora da tomada, de preferência em área ventilada fora do escritório, **segurando as ventoinhas** para que não girem com o jato.'),
       p('**Pasta térmica**: remova a antiga com álcool isopropílico e pano que não solte fiapos, aplique uma pequena quantidade nova e reinstale o cooler com aperto cruzado e uniforme.'),
+      figure('pasta-termica'),
     ],
     problemas: [
       ul(
@@ -99,6 +101,7 @@ export const t02l08: Lesson = {
       ]),
     ],
     erros: [
+      figure('bateria-estufada'),
       dont('Furar, apertar ou carregar bateria estufada', 'Bateria de lítio estufada pode pegar fogo. Interrompa o uso, não carregue, não perfure e mantenha em local seguro até a substituição e o descarte por canal adequado.'),
       dont('Deixar a ventoinha girar com ar comprimido', 'A rotação forçada pode danificar o rolamento e gerar tensão de volta na placa. Segure as pás.'),
       dont('Espaçador onde não há furo na placa', 'Espaçador extra encosta em trilhas da placa-mãe e pode causar curto.'),

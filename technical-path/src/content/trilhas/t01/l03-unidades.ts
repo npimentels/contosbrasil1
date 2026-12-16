@@ -1,5 +1,5 @@
 import type { Lesson } from '../../types'
-import { SRC, cases, code, dont, input, multi, p, single, table, tip, tree, ul, widget } from '../../helpers'
+import { figure, SRC, cases, code, dont, input, multi, p, single, table, tip, tree, ul, widget } from '../../helpers'
 
 export const t01l03: Lesson = {
   id: 't01-l03',
@@ -48,6 +48,7 @@ export const t01l03: Lesson = {
       ),
     ],
     exemplos: [
+      figure('rotulo-vs-windows'),
       cases(
         ['“Fui enganado na loja”', 'O usuário comprou um SSD de 480 GB e vê 447 GB. Conta: 480 × 10⁹ ÷ 2³⁰ ≈ 447. O produto está correto. Além disso, uma pequena parte do espaço é usada por partições do sistema e pela tabela do sistema de arquivos.'],
         ['Download “lento”', 'O plano é de 300 Mbps e o download mostra 35 MB/s. 300 ÷ 8 = 37,5 MB/s teóricos. 35 MB/s está ótimo, considerando a sobrecarga dos protocolos.'],

@@ -1,5 +1,5 @@
 import type { Lesson } from '../../types'
-import { SRC, cases, code, dont, info, input, legacy, multi, p, single, table, tip, tree, ul, warn, widget } from '../../helpers'
+import { figure, SRC, cases, code, dont, info, input, legacy, multi, p, single, table, tip, tree, ul, warn, widget } from '../../helpers'
 
 export const t02l06: Lesson = {
   id: 't02-l06',
@@ -37,6 +37,7 @@ export const t02l06: Lesson = {
       ),
     ],
     comoFunciona: [
+      figure('resolucoes'),
       p('**Resolução e densidade.** O mesmo número de pixels em uma tela maior fica menos nítido. A medida é o **PPI** (pixels por polegada): a diagonal em pixels dividida pela diagonal em polegadas.'),
       widget('ppi-calculator'),
       table(
@@ -104,6 +105,7 @@ export const t02l06: Lesson = {
       ),
     ],
     diagnostico: [
+      figure('saidas-video-pc'),
       tree('Sem imagem ou imagem errada', [
         ['Monitor mostra “Sem sinal”?', 'Confira a entrada selecionada no menu do monitor e o cabo. Em PCs com placa de vídeo dedicada, o cabo deve ir na placa, não nas saídas da placa-mãe.'],
         ['Imagem congelou ou ficou preta com o PC funcionando?', 'Tente Win + Ctrl + Shift + B. Se voltar, investigue o driver.'],

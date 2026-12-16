@@ -1,5 +1,5 @@
 import type { Lesson } from '../../types'
-import { SRC, cases, code, dont, input, multi, p, single, steps, table, tip, tree, ul, widget } from '../../helpers'
+import { figure, SRC, cases, code, dont, input, multi, p, single, steps, table, tip, tree, ul, widget } from '../../helpers'
 
 export const t01l02: Lesson = {
   id: 't01-l02',
@@ -34,6 +34,7 @@ export const t01l02: Lesson = {
       ),
     ],
     comoFunciona: [
+      figure('texto-em-bits'),
       p('Em qualquer base, o valor é a soma de **dígito × base^posição**, contando as posições da direita para a esquerda a partir de 0.'),
       code('1011₂ = 1×2³ + 0×2² + 1×2¹ + 1×2⁰ = 8 + 0 + 2 + 1 = 11₁₀\n2F₁₆  = 2×16¹ + 15×16⁰ = 32 + 15 = 47₁₀', 'Valor posicional'),
       p('Experimente: clique nos bits abaixo e observe o valor em decimal e hexadecimal. Os pesos de um byte são 128, 64, 32, 16, 8, 4, 2, 1.'),

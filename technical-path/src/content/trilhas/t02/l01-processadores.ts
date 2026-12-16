@@ -1,5 +1,5 @@
 import type { Lesson } from '../../types'
-import { SRC, cases, code, dont, info, legacy, multi, order, p, single, table, tip, tree, ul, warn, widget } from '../../helpers'
+import { figure, SRC, cases, code, dont, info, legacy, multi, order, p, single, table, tip, tree, ul, warn, widget } from '../../helpers'
 
 export const t02l01: Lesson = {
   id: 't02-l01',
@@ -32,6 +32,7 @@ export const t02l01: Lesson = {
         ],
       ),
       legacy('32 bits', 'Processadores e sistemas x86 de 32 bits só endereçam cerca de 4 GB de memória. O Windows 11 é exclusivamente de 64 bits. Ainda existem máquinas legadas com Windows de 32 bits em automação e equipamentos antigos.'),
+      figure('cpu-anatomia', 'Alterne entre as vistas para comparar LGA e PGA.'),
     ],
     paraQueServe: [
       ul(
@@ -42,6 +43,7 @@ export const t02l01: Lesson = {
       ),
     ],
     comoFunciona: [
+      figure('cpu-die'),
       p('**Desempenho não é só GHz.** O desempenho por núcleo depende do clock **e** de quantas instruções o núcleo completa por ciclo (**IPC**), que melhora a cada geração. Um processador novo de 4 GHz pode ser bem mais rápido que um antigo de 4 GHz.'),
       p('**Núcleos híbridos.** Desde a 12ª geração Core, muitos processadores Intel combinam **P-cores** (desempenho) e **E-cores** (eficiência). O sistema operacional distribui as tarefas entre eles. Por isso uma especificação como “14 núcleos (6P + 8E)” é comum.'),
       p('**Limites de energia e temperatura.** O boost só se mantém enquanto há margem. Se o cooler não dá conta, a CPU reduz o clock para se proteger (**thermal throttling**). Se o limite de energia é atingido, ela também reduz. Um cooler ruim deixa o mesmo processador mais lento.'),

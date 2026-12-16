@@ -3,6 +3,7 @@ import type { WidgetName } from '../content/types'
 import { Md } from '../lib/md'
 import { Badge, Button, Icon } from './ui'
 import { Frame, pill } from './widget-frame'
+import { ChmodCalc, EventFilter, ShellTranslator } from './widgets-os'
 import { CpuDecoder, DebugLeds, LaserProcess, MotherboardMap, PpiCalculator, PsuCalculator, RamChannels, SmartReader } from './widgets-hw'
 
 // ---------------------------------------------------------------- bits
@@ -410,6 +411,9 @@ const MAP: Record<WidgetName, () => ReactNode> = {
   'ppi-calculator': PpiCalculator,
   'laser-process': LaserProcess,
   'debug-leds': DebugLeds,
+  'chmod-calc': ChmodCalc,
+  'shell-translator': ShellTranslator,
+  'event-filter': EventFilter,
 }
 
 export function Widget({ name }: { name: WidgetName }) {

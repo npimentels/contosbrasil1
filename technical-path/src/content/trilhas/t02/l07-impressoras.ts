@@ -1,5 +1,5 @@
 import type { Lesson } from '../../types'
-import { SRC, cases, code, dont, info, legacy, multi, order, p, single, table, tip, tree, ul, warn, widget } from '../../helpers'
+import { figure, SRC, cases, code, dont, info, legacy, multi, order, p, single, table, tip, tree, ul, warn, widget } from '../../helpers'
 
 export const t02l07: Lesson = {
   id: 't02-l07',
@@ -39,6 +39,7 @@ export const t02l07: Lesson = {
       ),
     ],
     comoFunciona: [
+      figure('caminho-papel-laser'),
       p('**O processo laser em 7 etapas.** Clique em cada etapa para ver o que acontece e qual defeito ela costuma causar:'),
       widget('laser-process'),
       p('**Conexão e driver.** A impressora pode ser ligada por USB, rede cabeada ou Wi-Fi. Em empresas, o padrão é a impressora em rede com **IP fixo ou reservado no DHCP**, instalada nos computadores diretamente (porta TCP/IP) ou por um **servidor de impressão** que distribui as filas e drivers.'),

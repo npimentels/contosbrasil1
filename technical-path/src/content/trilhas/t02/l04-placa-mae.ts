@@ -1,5 +1,5 @@
 import type { Lesson } from '../../types'
-import { SRC, cases, code, dont, info, multi, p, single, table, tip, tree, ul, warn, widget } from '../../helpers'
+import { figure, SRC, cases, code, dont, info, multi, p, single, table, tip, tree, ul, warn, widget } from '../../helpers'
 
 export const t02l04: Lesson = {
   id: 't02-l04',
@@ -29,6 +29,7 @@ export const t02l04: Lesson = {
         'Placas de fabricantes de PCs corporativos (Dell, HP, Lenovo) muitas vezes usam formatos e conectores proprietários.',
       ),
       p('**Soquete** é o encaixe do processador. No tipo **LGA** os pinos ficam no soquete (Intel e AMD AM5); no tipo **PGA** os pinos ficam no processador (AMD AM4). Pino entortado é um dano físico grave nos dois casos.'),
+      figure('formatos-placa'),
     ],
     paraQueServe: [
       ul(
@@ -70,6 +71,7 @@ export const t02l04: Lesson = {
       ),
     ],
     demonstracao: [
+      figure('painel-frontal'),
       code('Get-CimInstance Win32_BaseBoard | Select-Object Manufacturer, Product, Version, SerialNumber\nGet-CimInstance Win32_BIOS | Select-Object Manufacturer, SMBIOSBIOSVersion, ReleaseDate', 'PowerShell — modelo da placa e versão do firmware'),
       p('Com o modelo exato (`Product`), baixe o manual no site do fabricante. O `msinfo32` também mostra “Fabricante da placa de base”, “Produto da placa de base” e “Versão/data do BIOS”.'),
     ],

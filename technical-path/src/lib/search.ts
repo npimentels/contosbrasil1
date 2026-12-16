@@ -24,6 +24,7 @@ export function blockText(b: Block): string {
     case 'cases': return b.items.map((i) => `${i.title} ${i.text}`).join(' ')
     case 'tree': return `${b.title} ${b.nodes.map((n) => `${n.if} ${n.then}`).join(' ')}`
     case 'widget': return ''
+    case 'figure': return b.caption ?? ''
   }
 }
 

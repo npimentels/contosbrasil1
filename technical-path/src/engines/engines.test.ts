@@ -202,3 +202,32 @@ describe('hardware (Trilha 02)', () => {
     expect(Number.isNaN(ppi(0, 1080, 24))).toBe(true)
   })
 })
+
+import { EVENTS, filterEvents, octalToPerms, parseSymbolic, permString, permsToOctal, permWarnings, searchShell } from './os'
+
+describe('sistemas operacionais (Trilha 03)', () => {
+  it('converte permissões Linux entre octal e simbólico', () => {
+    const b = octalToPerms('750')!
+    expect(permString(b)).toBe('-rwxr-x---')
+    expect(permsToOctal(b)).toBe('750')
+    expect(permsToOctal(parseSymbolic('-rw-r--r--')!)).toBe('644')
+    expect(permsToOctal(parseSymbolic('rwxrwxrwx')!)).toBe('777')
+    expect(octalToPerms('789')).toBeNull()
+    expect(parseSymbolic('rwz------')).toBeNull()
+    expect(permWarnings(octalToPerms('777')!).length).toBe(2)
+    expect(permWarnings(octalToPerms('644')!)).toEqual([])
+  })
+  it('filtra eventos por log, nível, origem e ID', () => {
+    const all = { log: 'todos' as const, levels: [], source: '', id: '' }
+    expect(filterEvents(EVENTS, all)).toHaveLength(EVENTS.length)
+    expect(filterEvents(EVENTS, { ...all, id: '41, 6008' }).map((e) => e.id)).toEqual([41, 6008])
+    expect(filterEvents(EVENTS, { ...all, log: 'Sistema', levels: ['Crítico'] }).map((e) => e.source)).toEqual(['Kernel-Power'])
+    expect(filterEvents(EVENTS, { ...all, source: 'Service Control Manager', levels: ['Erro'] }).map((e) => e.id)).toEqual([7000])
+    expect(filterEvents(EVENTS, { ...all, log: 'Aplicativo' }).every((e) => e.log === 'Aplicativo')).toBe(true)
+  })
+  it('busca equivalências de comandos sem diferenciar acentos', () => {
+    expect(searchShell('servico').map((r) => r.ps)).toContain('Get-Service Spooler')
+    expect(searchShell('grep')).toHaveLength(1)
+    expect(searchShell('').length).toBeGreaterThan(15)
+  })
+})

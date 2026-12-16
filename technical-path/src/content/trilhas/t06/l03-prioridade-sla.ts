@@ -1,5 +1,5 @@
 import type { Lesson } from '../../types'
-import { SRC, cases, dont, info, input, multi, p, single, table, tip, tree, ul, widget } from '../../helpers'
+import { figure, SRC, cases, dont, info, input, multi, p, single, table, tip, tree, ul, widget } from '../../helpers'
 
 export const t06l03: Lesson = {
   id: 't06-l03',
@@ -25,6 +25,7 @@ export const t06l03: Lesson = {
       p('A fila nunca está vazia. Prioridade evita dois erros clássicos: atender pela **ordem de chegada** (o diretor sem e-mail espera atrás de 20 trocas de mouse) e atender **quem grita mais alto**. A matriz torna a decisão objetiva, explicável e auditável.'),
     ],
     comoFunciona: [
+      figure('relogio-sla'),
       p('Uma matriz comum de 3 × 3 (cada empresa define a sua; esta é um exemplo didático). Clique nas combinações:'),
       widget('priority-matrix'),
       table(

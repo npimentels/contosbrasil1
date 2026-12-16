@@ -2,6 +2,7 @@ import type { Block } from '../content/types'
 import { Md } from '../lib/md'
 import { Icon } from './ui'
 import { Widget } from './widgets'
+import { Figure } from './figures'
 
 const CALLOUT = {
   warn: { icon: 'warn', cls: 'border-warn-line bg-warn-muted/60', title: 'text-warn' },
@@ -113,5 +114,7 @@ export function BlockView({ b }: { b: Block }) {
       )
     case 'widget':
       return <Widget name={b.name} />
+    case 'figure':
+      return <Figure name={b.name} caption={b.caption} />
   }
 }

@@ -42,13 +42,19 @@ technical-path/
    │  ├─ pcBuilder.ts            # catálogo, compatibilidade, dimensionamento de fonte, missões
    │  ├─ ticketSim.ts            # motor dos chamados e rubrica
    │  ├─ hardware.ts             # nomes de CPU, canais de memória, PPI, eficiência de fonte
+   │  ├─ os.ts                   # permissões Linux, filtro de eventos, equivalência de comandos
    │  └─ engines.test.ts
    ├─ store/                     # estado persistido, ações e seletores (desbloqueios, recomendações)
    ├─ lib/                       # roteador por hash, markdown mínimo, busca
-   ├─ components/                # design system, layout + Ctrl K, blocos de aula, 17 widgets (widgets.tsx + widgets-hw.tsx), quiz
+   ├─ components/                # design system, layout + Ctrl K, blocos de aula, 20 widgets (widgets.tsx, widgets-hw.tsx, widgets-os.tsx),
+   │                             # figures/ (36 ilustrações SVG: kit.tsx + um arquivo por trilha), quiz
    └─ pages/                     # dashboard, trilhas, aula, avaliação, prova, certificado,
                                  # labs, simulações, avaliações, conquistas, biblioteca, revisão, perfil
 ```
+
+### Ilustrações
+
+Figuras são componentes SVG desenhados à mão no código (nenhuma imagem externa), inseridas nas aulas pelo bloco `figure(nome, legenda?)`. A moldura `Fig` (components/figures/kit.tsx) oferece vistas em abas, pontos numerados acessíveis por teclado com descrição e, nas animadas, botão de pausa; com `prefers-reduced-motion` elas começam pausadas. Telas do Windows são reproduções esquemáticas, com textos aproximados da interface em português.
 
 ## 3. Modelo de dados (localStorage)
 
@@ -59,7 +65,7 @@ technical-path/
 - Aula N+1 só libera com aprovação na aula N. Trilha só libera com a prova das trilhas pré-requisito.
 - Avaliação só libera depois dos exercícios de fixação. Aprovação: 70% (aula) e 75% (prova), **com zero questões críticas erradas**.
 - Duas reprovações seguidas criam um **plano de recuperação** com as seções ligadas às questões erradas; a nova tentativa só libera depois da revisão. O gabarito não aparece na reprovação.
-- Prova da trilha: exige todas as aulas e o laboratório prático; intervalo de 24 h após reprovação.
+- Prova da trilha: exige todas as aulas e, quando definido, o laboratório prático; intervalo de 24 h após reprovação.
 - XP nunca conta duas vezes o mesmo feito. Nível depende de critérios, não de XP.
 - Laboratórios e simulações só mostram correção e explicação após o envio/encerramento.
 

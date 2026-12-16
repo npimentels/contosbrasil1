@@ -1,5 +1,5 @@
 import type { Lesson } from '../../types'
-import { SRC, cases, code, dont, legacy, multi, order, p, single, table, tip, tree, ul, warn, widget } from '../../helpers'
+import { figure, SRC, cases, code, dont, legacy, multi, order, p, single, table, tip, tree, ul, warn, widget } from '../../helpers'
 
 export const t01l05: Lesson = {
   id: 't01-l05',
@@ -64,6 +64,7 @@ export const t01l05: Lesson = {
       ),
     ],
     demonstracao: [
+      figure('tela-firmware'),
       p('**Verifique o modo de inicialização e o Secure Boot sem abrir o firmware:**'),
       code('msinfo32', 'Informações do Sistema → “Modo da BIOS: UEFI” e “Estado da Inicialização Segura: Ativado”'),
       code('Confirm-SecureBootUEFI        # PowerShell como administrador: True / False\nGet-Tpm                        # presença e estado do TPM (administrador)\nGet-Disk | Select-Object Number, FriendlyName, PartitionStyle   # GPT ou MBR', 'PowerShell — consultas'),

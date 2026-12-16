@@ -1,4 +1,4 @@
-import type { Block, Question, Source, WidgetName } from './types'
+import type { FigureName, Block, Question, Source, WidgetName } from './types'
 
 export const p = (text: string): Block => ({ t: 'p', text })
 export const ul = (...items: string[]): Block => ({ t: 'list', items })
@@ -12,6 +12,7 @@ export const code = (text: string, caption?: string): Block => ({ t: 'code', tex
 export const table = (head: string[], rows: string[][], caption?: string): Block => ({ t: 'table', head, rows, caption })
 export const steps = (items: [string, string][], title?: string): Block => ({ t: 'steps', title, items: items.map(([t, x]) => ({ title: t, text: x })) })
 export const widget = (name: WidgetName): Block => ({ t: 'widget', name })
+export const figure = (name: FigureName, caption?: string): Block => ({ t: 'figure', name, caption })
 export const cases = (...items: [string, string][]): Block => ({ t: 'cases', items: items.map(([title, text]) => ({ title, text })) })
 export const tree = (title: string, nodes: [string, string][]): Block => ({ t: 'tree', title, nodes: nodes.map(([i, t]) => ({ if: i, then: t })) })
 
@@ -61,4 +62,35 @@ export const SRC = {
   msPrintMgmt: { title: 'PrintManagement Module (Get-PrintJob, Remove-PrintJob)', org: 'Microsoft Learn', url: 'https://learn.microsoft.com/en-us/powershell/module/printmanagement/' },
   nist80088: { title: 'NIST SP 800-88 Rev. 2 — Guidelines for Media Sanitization (2025)', org: 'NIST', url: 'https://csrc.nist.gov/pubs/sp/800/88/r2/final' },
   pnrs: { title: 'Lei nº 12.305/2010 — Política Nacional de Resíduos Sólidos', org: 'Planalto (Presidência da República)', url: 'https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2010/lei/l12305.htm' },
+  // Trilha 03 — verificados em 16/12/2026
+  msKernelMode: { title: 'User mode and kernel mode', org: 'Microsoft Learn', url: 'https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/user-mode-and-kernel-mode' },
+  msVirtualAddr: { title: 'Virtual address spaces', org: 'Microsoft Learn', url: 'https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/virtual-address-spaces' },
+  msLifecycleFaq: { title: 'Lifecycle FAQ — Windows', org: 'Microsoft Learn', url: 'https://learn.microsoft.com/en-us/lifecycle/faq/windows' },
+  msW10End: { title: 'Products reaching end of support on October 14, 2025', org: 'Microsoft Lifecycle', url: 'https://learn.microsoft.com/en-us/lifecycle/announcements/october-14-2025-products-end-of-support' },
+  msWin11Release: { title: 'Windows 11 release information', org: 'Microsoft Learn', url: 'https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information' },
+  msUpdateChannels: { title: 'Windows client updates, channels, and tools', org: 'Microsoft Learn', url: 'https://learn.microsoft.com/en-us/windows/deployment/update/get-started-updates-channels-tools' },
+  msDownloadWin11: { title: 'Download Windows 11 (Media Creation Tool)', org: 'Microsoft', url: 'https://www.microsoft.com/software-download/windows11' },
+  msDevMgrCodes: { title: 'Error codes in Device Manager in Windows', org: 'Microsoft Support', url: 'https://support.microsoft.com/en-us/windows/hardware/drivers/error-codes-in-device-manager-in-windows' },
+  msEventLog: { title: 'Windows Event Log', org: 'Microsoft Learn', url: 'https://learn.microsoft.com/en-us/windows/win32/wes/windows-event-log' },
+  msGetWinEvent: { title: 'Get-WinEvent', org: 'Microsoft Learn', url: 'https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.diagnostics/get-winevent' },
+  msWinCommands: { title: 'Windows commands (referência)', org: 'Microsoft Learn', url: 'https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands' },
+  msRegistry: { title: 'Windows registry for advanced users', org: 'Microsoft Learn', url: 'https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/windows-registry-advanced-users' },
+  msGetService: { title: 'Get-Service', org: 'Microsoft Learn', url: 'https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-service' },
+  msBootIssues: { title: 'Advanced troubleshooting for Windows boot problems', org: 'Microsoft Learn', url: 'https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-boot-issues-troubleshooting' },
+  msUac: { title: 'How User Account Control works', org: 'Microsoft Learn', url: 'https://learn.microsoft.com/en-us/windows/security/application-security/application-control/user-account-control/how-it-works' },
+  msIcacls: { title: 'icacls', org: 'Microsoft Learn', url: 'https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/icacls' },
+  msLaps: { title: 'Windows LAPS overview', org: 'Microsoft Learn', url: 'https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview' },
+  msWinRE: { title: 'Windows Recovery Environment (Windows RE) — technical reference', org: 'Microsoft Learn', url: 'https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/windows-recovery-environment--windows-re--technical-reference' },
+  msPbr: { title: 'Push-button reset overview', org: 'Microsoft Learn', url: 'https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/push-button-reset-overview' },
+  msSfc: { title: 'Use the System File Checker tool to repair missing or corrupted system files', org: 'Microsoft Support', url: 'https://support.microsoft.com/en-us/windows/experience/backup-recovery/use-the-system-file-checker-tool-to-repair-missing-or-corrupted-system-files' },
+  msBitlockerRec: { title: 'BitLocker recovery overview', org: 'Microsoft Learn', url: 'https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview' },
+  msPwsh: { title: 'What is PowerShell?', org: 'Microsoft Learn', url: 'https://learn.microsoft.com/en-us/powershell/scripting/overview' },
+  msPipelines: { title: 'about_Pipelines', org: 'Microsoft Learn', url: 'https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_pipelines' },
+  msExecPolicy: { title: 'about_Execution_Policies', org: 'Microsoft Learn', url: 'https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies' },
+  msInstallPwsh: { title: 'Install PowerShell on Windows', org: 'Microsoft Learn', url: 'https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows' },
+  msWsl: { title: 'Install WSL', org: 'Microsoft Learn', url: 'https://learn.microsoft.com/en-us/windows/wsl/install' },
+  fhs: { title: 'Filesystem Hierarchy Standard 3.0', org: 'The Linux Foundation', url: 'https://refspecs.linuxfoundation.org/FHS_3.0/fhs/index.html' },
+  man7: { title: 'Linux man pages online', org: 'man7.org (Michael Kerrisk)', url: 'https://man7.org/linux/man-pages/' },
+  ubuntuServer: { title: 'Ubuntu Server documentation', org: 'Canonical', url: 'https://documentation.ubuntu.com/server/' },
+  kernelDocs: { title: 'The Linux Kernel documentation', org: 'kernel.org', url: 'https://docs.kernel.org/' },
 } satisfies Record<string, Source>

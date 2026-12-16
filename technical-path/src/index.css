@@ -70,3 +70,19 @@ button:disabled { cursor: default; }
   .certificate { border-color: #0f7a55 !important; background: #fff !important; color: #111 !important; }
   .certificate * { color: #111 !important; }
 }
+
+/* ---------- figuras ilustradas (components/figures) ---------- */
+.fig-svg text { font-family: var(--font-sans); }
+.fig-svg .mono { font-family: var(--font-mono); }
+@keyframes fig-spin { to { transform: rotate(360deg); } }
+.fig-spin { animation: fig-spin 2.4s linear infinite; transform-box: fill-box; transform-origin: center; }
+.fig-spin-slow { animation: fig-spin 6s linear infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes fig-dash { to { stroke-dashoffset: -24; } }
+.fig-flow { stroke-dasharray: 6 6; animation: fig-dash 0.9s linear infinite; }
+@keyframes fig-blink { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+.fig-blink { animation: fig-blink 1.6s ease-in-out infinite; }
+@keyframes fig-swing { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(12deg); } }
+.fig-swing { animation: fig-swing 2.6s ease-in-out infinite; }
+@keyframes fig-ring { 0% { r: 11; opacity: .9; } 100% { r: 20; opacity: 0; } }
+.fig-ring { animation: fig-ring 1.4s ease-out infinite; }
+.fig-paused, .fig-paused * { animation-play-state: paused !important; }

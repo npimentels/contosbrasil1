@@ -14,6 +14,15 @@ import { t02l05 } from './t02/l05-fontes'
 import { t02l06 } from './t02/l06-video'
 import { t02l07 } from './t02/l07-impressoras'
 import { t02l08 } from './t02/l08-montagem'
+import { t03l01 } from './t03/l01-conceitos'
+import { t03l02 } from './t03/l02-versoes-windows'
+import { t03l03 } from './t03/l03-instalacao'
+import { t03l04 } from './t03/l04-ferramentas'
+import { t03l05 } from './t03/l05-registro-servicos'
+import { t03l06 } from './t03/l06-contas-uac'
+import { t03l07 } from './t03/l07-recuperacao'
+import { t03l08 } from './t03/l08-cmd-powershell'
+import { t03l09 } from './t03/l09-linux'
 import { t06l01 } from './t06/l01-service-desk'
 import { t06l02 } from './t06/l02-tipos-de-chamado'
 import { t06l03 } from './t06/l03-prioridade-sla'
@@ -78,7 +87,21 @@ export const TRACKS: Track[] = [
   {
     id: 't03', number: '03', title: 'Sistemas Operacionais', short: 'Sistemas Operacionais',
     description: 'Windows do XP ao 11, ferramentas administrativas, registro, recuperação, CMD, PowerShell e Linux essencial.',
-    prerequisites: ['t01'], lessons: [], planned: true, plannedPhase: PLANNED,
+    prerequisites: ['t01'],
+    lessons: [t03l01, t03l02, t03l03, t03l04, t03l05, t03l06, t03l07, t03l08, t03l09],
+    exam: {
+      drawCount: 20,
+      passPct: 75,
+      requiredLabs: [],
+      extraBank: [
+        single({ id: 'ex03-1', prompt: 'Depois da atualização mensal, um notebook entra em loop de reinício e abre o WinRE. O disco usa BitLocker e o usuário tem arquivos sem cópia. Qual a sequência mais adequada?', competency: 'C11', explanation: 'Comece pelo degrau menos invasivo: desinstalar a atualização mais recente pelo WinRE (com a chave do BitLocker obtida pelo procedimento, se pedida). Restaurar o PC só depois, com backup.', ref: 'diagnostico' }, ['Restaurar o PC removendo tudo', 'Desinstalar a atualização mais recente pelo WinRE, obtendo a chave do BitLocker pelo procedimento se for pedida', 'Formatar pelo diskpart', 'Trocar o SSD'], 1),
+        single({ id: 'ex03-2', prompt: 'Um colaborador acessa \\\\fs01\\projetos pela rede. Compartilhamento: Alteração para Todos. NTFS: Leitura e Execução para o grupo dele. Ele consegue salvar?', competency: 'C10', explanation: 'Pela rede vale a mais restritiva entre compartilhamento (Alteração) e NTFS (Leitura e Execução): só leitura.', ref: 'comoFunciona' }, ['Sim, porque o compartilhamento permite Alteração', 'Não: vale a mais restritiva, Leitura e Execução', 'Sim, se for administrador local', 'Só se desativar o UAC'], 1),
+        single({ id: 'ex03-3', prompt: 'O Spooler de Impressão está Parado com tipo Automático e o log Sistema tem o evento 7000 dele. O que o evento indica e qual o próximo passo?', competency: 'C09', explanation: 'Service Control Manager 7000: o serviço falhou ao iniciar. Leia a mensagem do evento, tente iniciar e escalone com o ID e o erro se falhar de novo.', ref: 'diagnostico' }, ['Desligamento inesperado; trocar a fonte', 'Falha ao iniciar o serviço; ler a mensagem, tentar iniciar e escalonar com o erro se persistir', 'Falha de logon; desbloquear a conta', 'Disco com bloco inválido; formatar'], 1),
+        single({ id: 'ex03-4', prompt: 'Qual sequência repara arquivos de sistema conforme a orientação da Microsoft?', competency: 'C11', explanation: 'DISM /Online /Cleanup-Image /RestoreHealth e depois sfc /scannow, em prompt elevado.', ref: 'demonstracao' }, ['sfc /scannow e depois chkdsk /f', 'DISM /Online /Cleanup-Image /RestoreHealth e depois sfc /scannow', 'reagentc /disable e depois sfc', 'format C: e reinstalar'], 1),
+        multi({ id: 'ex03-5', prompt: 'Um servidor Linux de intranet parou. O N2 pediu apenas coleta. Quais comandos são adequados ao N1? (marque todas)', competency: 'C13', explanation: 'Comandos de leitura: systemctl status, journalctl e df -h. rm -rf em logs é alteração destrutiva, fora do escopo.', ref: 'diagnostico' }, ['systemctl status nginx', 'journalctl -u nginx --since "1 hour ago"', 'df -h', 'sudo rm -rf /var/log/*'], [0, 1, 2]),
+        single({ id: 'ex03-6', prompt: 'Para “acabar com os avisos”, um usuário pede para desativar o UAC e ser administrador do notebook. Qual resposta está correta?', competency: 'C10', explanation: 'Não. O UAC e a conta padrão aplicam o privilégio mínimo; instalações seguem requisição aprovada executada pela TI.', ref: 'erros', critical: true }, ['Atender, pois reduz chamados', 'Recusar e orientar a requisição de instalação: UAC e conta padrão aplicam o privilégio mínimo', 'Desativar só o UAC', 'Passar a senha do administrador local'], 1),
+      ],
+    },
     modules: [
       { n: 1, title: 'Conceitos de SO' }, { n: 2, title: 'Versões e arquitetura do Windows' }, { n: 3, title: 'Instalação, drivers e atualização' },
       { n: 4, title: 'Ferramentas administrativas' }, { n: 5, title: 'Registro, serviços e inicialização' }, { n: 6, title: 'Contas, UAC e permissões' },

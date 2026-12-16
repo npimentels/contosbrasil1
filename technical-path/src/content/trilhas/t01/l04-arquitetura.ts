@@ -1,5 +1,5 @@
 import type { Lesson } from '../../types'
-import { SRC, cases, code, dont, info, multi, order, p, single, table, tip, tree, ul, widget } from '../../helpers'
+import { figure, SRC, cases, code, dont, info, multi, order, p, single, table, tip, tree, ul, widget } from '../../helpers'
 
 export const t01l04: Lesson = {
   id: 't01-l04',
@@ -27,8 +27,10 @@ export const t01l04: Lesson = {
     ],
     paraQueServe: [
       p('Esse modelo explica o comportamento que você vai diagnosticar todos os dias: por que um programa precisa ser **carregado** do disco para a RAM antes de rodar, por que pouca memória deixa a máquina lenta e o que o Gerenciador de Tarefas está medindo quando mostra CPU, Memória e Disco.'),
+      figure('hierarquia-memoria'),
     ],
     comoFunciona: [
+      figure('fluxo-dados'),
       p('A CPU repete indefinidamente o **ciclo de instrução**. Avance passo a passo no diagrama:'),
       widget('von-neumann-cycle'),
       p('**Hierarquia de memória.** Quanto mais perto da CPU, mais rápida, menor e mais cara por byte é a memória:'),

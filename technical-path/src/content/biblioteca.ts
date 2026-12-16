@@ -207,6 +207,90 @@ export const LIBRARY: LibraryEntry[] = [
     related: { lessons: ['t02-l03'], scenarios: ['disco-falhando'] },
     sources: [SRC.msPhysicalDisk, SRC.msChkdsk],
   },
+  {
+    id: 'cmd-sfc-dism', kind: 'comando', title: 'DISM + sfc /scannow', summary: 'Repara a imagem do Windows e os arquivos de sistema protegidos (prompt como administrador).',
+    body: [
+      code('DISM.exe /Online /Cleanup-Image /RestoreHealth\nsfc /scannow', 'Ordem orientada pela Microsoft: DISM primeiro, depois SFC'),
+      p('O SFC substitui arquivos de sistema danificados usando uma cópia de referência; o DISM repara essa cópia. O resultado detalhado fica em %windir%\\Logs\\CBS\\CBS.log.'),
+      p('Use quando o Windows inicia, mas apresenta falhas em componentes do sistema (Menu Iniciar, Configurações, erros de DLL do Windows).'),
+    ],
+    related: { lessons: ['t03-l07'] },
+    sources: [SRC.msSfc],
+  },
+  {
+    id: 'cmd-winevent', kind: 'comando', title: 'Get-WinEvent', summary: 'Consulta os logs do Visualizador de Eventos pelo PowerShell.',
+    body: [
+      code("Get-WinEvent -FilterHashtable @{ LogName = 'System'; Id = 41, 6008 } -MaxEvents 10\nGet-WinEvent -FilterHashtable @{ LogName = 'Application'; Level = 2; StartTime = (Get-Date).AddDays(-1) }"),
+      table(['Level', 'Nível'], [['1', 'Crítico'], ['2', 'Erro'], ['3', 'Aviso'], ['4', 'Informações']]),
+      p('IDs frequentes: Kernel-Power 41 (reinício sem desligamento correto), EventLog 6008 (desligamento inesperado), User32 1074 (reinício iniciado por usuário/processo), Service Control Manager 7000 (serviço não iniciou), Application Error 1000 (aplicativo travou).'),
+    ],
+    related: { lessons: ['t03-l04'], scenarios: ['disco-falhando'] },
+    sources: [SRC.msGetWinEvent, SRC.msEventLog],
+  },
+  {
+    id: 'cmd-service', kind: 'comando', title: 'Get-Service / sc', summary: 'Estado, tipo de inicialização e controle de serviços do Windows.',
+    body: [
+      code("Get-Service -Name Spooler | Select-Object Name, Status, StartType\nGet-Service | Where-Object { $_.StartType -eq 'Automatic' -and $_.Status -ne 'Running' }\nsc query spooler\nsc qc spooler", 'Consultas: não alteram nada'),
+      p('Para iniciar, parar ou reiniciar (Start-Service, Stop-Service, Restart-Service) é preciso PowerShell como administrador. Confirme antes se o serviço foi desativado por política da empresa.'),
+    ],
+    related: { lessons: ['t03-l05'], scenarios: ['impressora'] },
+    sources: [SRC.msGetService, SRC.msWinCommands],
+  },
+  {
+    id: 'cmd-icacls', kind: 'comando', title: 'whoami /groups e icacls', summary: 'Quem é o usuário, de que grupos faz parte e quais permissões NTFS uma pasta tem.',
+    body: [
+      code('whoami /groups\nicacls "D:\\Dados\\Financeiro"', 'Caminho fictício'),
+      table(['Sigla', 'Significado'], [['F', 'Controle Total'], ['M', 'Modificar'], ['RX', 'Leitura e Execução'], ['R', 'Leitura'], ['W', 'Gravação'], ['(OI)(CI)', 'Herdado por arquivos e subpastas'], ['(I)', 'Permissão herdada']]),
+      warn('Somente leitura no N1', 'Use icacls para consultar. Alterar permissões (icacls /grant) é tarefa de quem administra o servidor, com aprovação do dono dos dados.'),
+    ],
+    related: { lessons: ['t03-l06'] },
+    sources: [SRC.msIcacls],
+  },
+  {
+    id: 'cmd-linux-basico', kind: 'comando', title: 'Linux: coleta básica', summary: 'Comandos de leitura para coletar informações de um servidor Linux.',
+    body: [
+      code('hostnamectl\nip addr\ndf -h\nfree -h\nsystemctl status nome-do-servico\njournalctl -u nome-do-servico --since "1 hour ago"'),
+      p('Todos apenas leem. Para permissões, `ls -l` mostra rwx; `chmod 640 arquivo` altera (r = 4, w = 2, x = 1). Evite chmod 777.'),
+    ],
+    related: { lessons: ['t03-l09'] },
+    sources: [SRC.man7, SRC.fhs],
+  },
+  {
+    id: 'sol-loop-boot', kind: 'solucao', title: 'Windows não inicia depois de uma atualização', summary: 'Sintoma → causa → correção.',
+    body: [ul(
+      '**Sintoma:** reinício em loop, “Reparo automático” ou tela “Escolher uma opção” (WinRE) logo após atualizar.',
+      '**Primeiro degrau:** WinRE > Solução de Problemas > Opções avançadas > Desinstalar Atualizações (qualidade mais recente).',
+      '**BitLocker:** se a chave de recuperação for pedida, obtenha-a pelo procedimento, com verificação de identidade.',
+      '**Se não resolver:** Modo de Segurança, Restauração do Sistema, Reparo de Inicialização. Restaurar o PC só com backup.',
+      '**Registro:** informe a atualização problemática à equipe que gerencia as atualizações.',
+    )],
+    related: { lessons: ['t03-l07'], scenarios: ['loop-pos-atualizacao'] },
+    sources: [SRC.msWinRE, SRC.msBitlockerRec],
+  },
+  {
+    id: 'sol-acesso-negado', kind: 'solucao', title: '“Acesso negado” a pasta da rede', summary: 'Sintoma → causa → correção.',
+    body: [ul(
+      '**Confira os grupos:** whoami /groups. Inclusão recente em grupo exige logoff e logon.',
+      '**Duas camadas:** pela rede vale a mais restritiva entre compartilhamento e NTFS.',
+      '**Negação explícita** prevalece sobre permissões permitidas; veja a aba Acesso Efetivo.',
+      '**Herança desativada** explica diferenças entre subpastas.',
+      '**Liberação** só com aprovação do dono dos dados, por grupo, nunca por pessoa.',
+    )],
+    related: { lessons: ['t03-l06'] },
+    sources: [SRC.msIcacls, SRC.comptiaAplus],
+  },
+  {
+    id: 'sol-logon-lento', kind: 'solucao', title: 'Lentidão logo após o logon', summary: 'Sintoma → causa → correção.',
+    body: [ul(
+      '**Sintoma:** disco a 100% e programas demorando a abrir nos primeiros minutos.',
+      '**Verificar:** Gerenciador de Tarefas > Aplicativos de inicialização (impacto) e o evento 100 em Diagnostics-Performance/Operacional.',
+      '**Corrigir:** desative, com o usuário de acordo, itens desnecessários ou duplicados. Não desative antivírus nem agentes da TI.',
+      '**Validar:** use Reiniciar (Desligar com Inicialização Rápida não é boot completo) e meça de novo.',
+      '**Se for HD:** registre a recomendação de troca por SSD.',
+    )],
+    related: { lessons: ['t03-l05'], scenarios: ['inicializacao-lenta'] },
+    sources: [SRC.comptiaAplus, SRC.msRegistry],
+  },
 ]
 
 export const LIBRARY_KIND_LABEL: Record<LibraryEntry['kind'], string> = {
