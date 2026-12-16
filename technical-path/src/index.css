@@ -61,3 +61,12 @@ button:disabled { cursor: default; }
 .prose-lesson { font-size: 16px; line-height: 1.7; color: var(--color-ink-soft); max-width: 72ch; }
 .prose-lesson strong { color: var(--color-ink); font-weight: 600; }
 .prose-lesson code, .inline-code { font-family: var(--font-mono); font-size: 0.86em; background: var(--color-sunken); border: 1px solid var(--color-line); border-radius: 4px; padding: 1px 5px; color: var(--color-accent-ink); }
+
+/* Impressão do certificado: só o documento, em fundo claro. */
+@media print {
+  aside, .no-print, a[href="#conteudo"], .lg\:hidden { display: none !important; }
+  main { padding-left: 0 !important; }
+  body, #root, .min-h-screen { background: #fff !important; }
+  .certificate { border-color: #0f7a55 !important; background: #fff !important; color: #111 !important; }
+  .certificate * { color: #111 !important; }
+}

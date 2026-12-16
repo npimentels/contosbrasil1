@@ -186,7 +186,7 @@ export function checkBuild(b: Build): BuildIssue[] {
 
   if (cpu && board && cpu.socket !== board.socket)
     issues.push({ severity: 'erro', code: 'soquete', message: `Soquete incompatível: ${cpu.name} usa ${cpu.socket}, a placa-mãe é ${board.socket}. O processador fisicamente não encaixa.` })
-  if (cpu && board && cpu.socket === board.socket && !cpu.mem.includes(board.mem))
+  if (cpu && board && cpu.socket === board.socket && !(cpu.mem as readonly MemType[]).includes(board.mem))
     issues.push({ severity: 'erro', code: 'cpu-mem', message: `${cpu.name} não suporta ${board.mem}.` })
   if (board && ram && ram.type !== board.mem)
     issues.push({ severity: 'erro', code: 'ram-tipo', message: `Memória ${ram.type} em placa ${board.mem}: os pentes têm chanfro (notch) em posições diferentes e não encaixam.` })

@@ -109,7 +109,7 @@ export function snapshot(s: AppState, now: number): ProgressSnapshot {
     examsPassed: new Set(Object.entries(s.exams).filter(([, e]) => e.passedAt).map(([k]) => k)),
     labsPassed: new Set(Object.entries(s.labs).filter(([, l]) => l.passedAt).map(([k]) => k)),
     simsSolvedByLevel: solved,
-    essentialMastered: { mastered: m.filter((x) => ESSENTIAL.includes(x.competency) && x.state === 'dominado').length, total: ESSENTIAL.length },
+    essentialMastered: { mastered: m.filter((x) => (ESSENTIAL as string[]).includes(x.competency) && x.state === 'dominado').length, total: ESSENTIAL.length },
     capstoneDone: false,
     mockExamN1Pct: null,
   }

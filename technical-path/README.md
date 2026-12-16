@@ -2,9 +2,23 @@
 
 Academia pessoal e interativa para formação em Suporte Técnico, Help Desk e Service Desk N1, com evolução para N2, voltada ao mercado brasileiro.
 
-> **Status:** proposta (pesquisa, arquitetura pedagógica e direção visual) aguardando aprovação. Nenhum código da plataforma foi escrito ainda.
+## Como usar
 
-## Documentos da proposta
+Abra **[`release/technical-path.html`](release/technical-path.html)** no Chrome, Edge ou Firefox. É um arquivo único, funciona offline e não precisa de instalação. O progresso fica salvo no próprio navegador; faça backup em **Perfil → Exportar progresso**.
+
+## O que já está disponível (versão 1)
+
+| Área | Conteúdo |
+|---|---|
+| **Trilha 01 · Fundamentos** | 6 aulas completas (história, numeração, unidades, arquitetura, BIOS/UEFI, interfaces), cada uma com as 12 seções, widget interativo, exercícios, avaliação sorteada, fontes oficiais e data de revisão. Prova de 20 questões e certificado interno |
+| **Trilha 06 · Service Desk e ITSM** | Módulos 1–3: níveis de suporte, tipos de chamado (ITIL 4), impacto × urgência e SLA |
+| **Laboratórios** | Bases numéricas · Configuração IP e sub-redes · Montagem virtual de PC (2 missões) |
+| **Simulações** | 4 chamados (sem internet, impressora, conta bloqueada, DNS da intranet) com rubrica de 6 critérios e registro do chamado |
+| **Progressão** | XP idempotente, 8 níveis por critério, domínio por competência com decaimento, 11 conquistas, plano de recuperação, recomendações |
+| **Estudo** | Busca global (Ctrl K), biblioteca técnica, glossário, favoritos, anotações, flashcards com repetição espaçada (FSRS), questões aleatórias |
+| **Planejado** | Trilhas 02–05 e 07–10 e módulos 4–8 da Trilha 06, já com programa definido e exibidos como “em produção” |
+
+## Documentos
 
 | # | Documento | Conteúdo |
 |---|---|---|
@@ -12,28 +26,26 @@ Academia pessoal e interativa para formação em Suporte Técnico, Help Desk e S
 | 02 | [Matriz de competências](docs/02-matriz-de-competencias.md) | 42 competências classificadas por relevância para a primeira vaga |
 | 03 | [Arquitetura pedagógica](docs/03-arquitetura-pedagogica.md) | Trilhas e módulos, anatomia da aula, avaliação, domínio, níveis, labs e simulações |
 | 04 | [Design system](docs/04-design-system.md) | Conceito visual, tokens, layout, componentes, acessibilidade |
-| 05 | [Arquitetura técnica](docs/05-arquitetura-tecnica.md) | Stack, estrutura de pastas, modelo de dados, decisões pendentes |
+| 05 | [Arquitetura técnica](docs/05-arquitetura-tecnica.md) | Arquivo único, estrutura do código, modelo de dados, regras garantidas, como compilar |
 
-## Roteiro de implementação
+## Roteiro
 
-| Fase | Entrega | Critério de pronto |
+| Fase | Entrega | Situação |
 |---|---|---|
-| **1 · Pesquisa e arquitetura** | Esta proposta + `competencias.yaml`, schemas de conteúdo (aula, questão, cenário) e ementa detalhada, com fontes por aula, das Trilhas 01 e 06 | Proposta aprovada; schemas validados por script |
-| **2 · Design system e interface** | Projeto Next.js, tokens, componentes base, layout com navegação lateral/mobile, paleta Ctrl K | Telas navegáveis responsivas; axe sem erros AA |
-| **3 · Dashboard e progressão** | Banco SQLite + Drizzle, eventos de XP, níveis por critério, domínio por competência, dashboard com dados reais | Testes dos motores de progressão e domínio passando |
-| **4 · Primeiras trilhas e aulas** | Leitor de aula (12 seções), avaliação com regras de aprovação. **Trilha 01 completa + Trilha 06 módulos 1–3** | Não é possível avançar sem aprovação; cada aula com fontes e data |
-| **5 · Laboratórios** | Montagem virtual de PC, configuração IP/sub-redes, terminal Windows simulado, placa-mãe clicável | Motores com testes; saídas baseadas em fontes reais |
-| **6 · Simulações de chamado** | Motor de cenários, rubrica, registro do chamado, fila com SLA; 8–10 cenários iniciais; AD simulado | Cenários em 3 níveis; nenhuma resposta exibida antes do encerramento |
-| **7 · Avaliações e gamificação** | Provas de trilha, certificados internos, conquistas, flashcards FSRS, plano de recuperação, simulados | Regras anti-farm testadas |
-| **8 · Persistência e refinamento** | Exportar/importar progresso, autenticação opcional, modo claro, desempenho, e2e completos | Lighthouse ≥ 90 nas telas principais |
-| **9 · Expansão** | Trilhas 02–05 e 07–10, labs externos (GLPI, VMs, Packet Tracer, Wireshark) | Matriz de competências 100% coberta |
-
-**Por que a Trilha 06 entra cedo:** a pesquisa mostrou que ITSM, processo de atendimento e escalonamento são cobrados em praticamente todas as vagas N1. É o conteúdo de maior retorno para a primeira vaga.
+| 1 · Pesquisa e arquitetura | Pesquisa, matriz, pedagogia, design | Concluída |
+| 2–8 · Plataforma | Interface, progressão, T01 + T06 (1–3), labs, simulações, avaliações, gamificação, persistência com backup | **Concluída (v1)** |
+| 9 · Expansão | Trilhas 02–05 e 07–10, mais simulações (meta: 10 básicas para o nível 5), terminal Windows simulado, AD simulado | Próxima |
 
 ## Princípios inegociáveis
 
-- Não avançar por clique: aprovação mínima e competências essenciais dominadas.
+- Não avançar por clique: aprovação mínima, questões críticas e competências essenciais dominadas.
 - Fonte oficial e data de revisão em cada aula. Tecnologia legada sempre sinalizada.
-- Procedimentos de risco apenas em VM/simulação, com alerta.
+- Procedimentos de risco apenas em VM ou simulação, com alerta.
 - Dados de laboratório sempre fictícios.
 - Títulos de nível são marcos pedagógicos, não certificações nem garantia de emprego.
+
+## Desenvolvimento
+
+```bash
+npm install && npm test && npm run build   # gera dist/index.html
+```
